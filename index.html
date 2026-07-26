@@ -4,42 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0D1B2A" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F3F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F5F2" media="(prefers-color-scheme: light)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Omega">
 <title>Omega MK IV — FE Electrical &amp; Computer Mastery</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230D1B2A'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23D98F4D' font-family='Bahnschrift,Georgia,serif'%3E%CE%A9%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0B0D'/%3E%3Crect x='2.5' y='2.5' width='59' height='59' rx='13' fill='none' stroke='%23CE4034' stroke-width='3'/%3E%3Cg fill='none' stroke='%23E3BC55' stroke-width='7' stroke-linecap='round'%3E%3Cpath d='M41.5 45A16.5 16.5 0 1 0 22.5 45'/%3E%3Cpath d='M12 48.5H25'/%3E%3Cpath d='M39 48.5H52'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
 /* ================================================================
-   Bird's Eye FE — quad-pad (light) / blueprint (dark)
+   Omega — Mark IV armor: titanium (light) / onyx (dark)
+   Gold is the interactive metal. Red (--acc2) is brand seasoning
+   only — logo ring and eyebrow ticks — never semantic, so wrong
+   answers keep --bad to themselves. Silver is the structure.
    ================================================================ */
 :root {
-  --paper: #F3F7F9;
-  --card: #FDFEFF;
-  --card2: #EDF3F6;
-  --grid: rgba(90, 140, 180, .13);
-  --ink: #16283B;
-  --ink2: #52697F;
-  --ink3: #8CA0B3;
-  --line: #C4D2DD;
-  --line2: #DAE4EB;
-  --copper: #A85F22;
-  --copper-soft: rgba(168, 95, 34, .12);
-  --copper-line: rgba(168, 95, 34, .45);
-  --ok: #1F7A52;
-  --ok-soft: rgba(31, 122, 82, .12);
-  --bad: #B04226;
-  --bad-soft: rgba(176, 66, 38, .10);
-  --warn: #92700F;
-  --shadow: 0 1px 2px rgba(22, 40, 59, .06), 0 4px 14px rgba(22, 40, 59, .05);
-  --sat: 42%;
-  --lit: 36%;
-  --cell-sat: 55%;
-  --disp: "Bahnschrift SemiCondensed", Bahnschrift, "Avenir Next Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
+  --paper: #F6F5F2;
+  --card: #FFFFFF;
+  --card2: #EDEBE6;
+  --grid: rgba(120, 110, 95, .10);
+  --ink: #191817;
+  --ink2: #56534E;
+  --ink3: #8C887F;
+  --line: #D5D1C8;
+  --line2: #E7E4DC;
+  --acc: #8A6B12;
+  --acc-hi: #E2C260;
+  --acc-mid: #C39A28;
+  --acc-lo: #9E7A19;
+  --acc-soft: rgba(196, 154, 40, .14);
+  --acc-line: rgba(154, 120, 25, .45);
+  --on-acc: #17130A;
+  --acc2: #93211F;
+  --ok: #1E7346;
+  --ok-soft: rgba(30, 115, 70, .12);
+  --bad: #BE4A2B;
+  --bad-soft: rgba(190, 74, 43, .10);
+  --warn: #B05C10;
+  --tr2: #4E6E86;
+  --shadow: 0 1px 2px rgba(25, 22, 17, .06), 0 6px 18px rgba(25, 22, 17, .06);
+  --sat: 36%;
+  --lit: 33%;
+  --cell-sat: 46%;
+  --demo-h: 214;   /* stand-in area hue for the board legend swatches */
+  /* legacy alias: figures authored in src/data still say var(--acc).
+     Custom properties resolve lazily, so this tracks --acc per theme. */
+  --copper: var(--acc);
+  --copper-soft: var(--acc-soft);
+  --copper-line: var(--acc-line);
+  --acc-grad: linear-gradient(180deg, var(--acc-hi), var(--acc-mid) 46%, var(--acc-lo));
+  --disp: "Bahnschrift", "Avenir Next", "SF Pro Display", "Segoe UI", ui-sans-serif, sans-serif;
   --body: "Segoe UI", -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, sans-serif;
   --mono: "Cascadia Code", Consolas, "SF Mono", Menlo, "Roboto Mono", monospace;
   --rail-w: 224px;
@@ -48,50 +64,60 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #0D1B2A;
-    --card: #14273C;
-    --card2: #102135;
-    --grid: rgba(130, 175, 220, .07);
-    --ink: #D9E5F0;
-    --ink2: #93A9BE;
-    --ink3: #5E7690;
-    --line: #2A4058;
-    --line2: #21344A;
-    --copper: #D9924E;
-    --copper-soft: rgba(217, 146, 78, .14);
-    --copper-line: rgba(217, 146, 78, .5);
-    --ok: #46B98C;
-    --ok-soft: rgba(70, 185, 140, .13);
-    --bad: #E0714F;
-    --bad-soft: rgba(224, 113, 79, .12);
-    --warn: #D7B45C;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 16px rgba(0, 0, 0, .25);
-    --lit: 64%;
+    --paper: #0B0B0D;
+    --card: #17171A;
+    --card2: #101013;
+    --grid: rgba(200, 190, 170, .045);
+    --ink: #EAE7E0;
+    --ink2: #A6A29A;
+    --ink3: #6F6B64;
+    --line: #2C2C31;
+    --line2: #202024;
+    --acc: #E3BC55;
+    --acc-hi: #F2D98C;
+    --acc-mid: #D9AE3C;
+    --acc-lo: #A9821F;
+    --acc-soft: rgba(227, 188, 85, .13);
+    --acc-line: rgba(227, 188, 85, .45);
+    --on-acc: #15120A;
+    --acc2: #CE4034;
+    --ok: #4CBE8C;
+    --ok-soft: rgba(76, 190, 140, .13);
+    --bad: #E8664A;
+    --bad-soft: rgba(232, 102, 74, .12);
+    --warn: #E39A48;
+    --tr2: #7FA6C4;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 8px 24px rgba(0, 0, 0, .38);
+    --lit: 62%;
   }
 }
 :root[data-theme="light"] {
-  --paper: #F3F7F9; --card: #FDFEFF; --card2: #EDF3F6;
-  --grid: rgba(90, 140, 180, .13);
-  --ink: #16283B; --ink2: #52697F; --ink3: #8CA0B3;
-  --line: #C4D2DD; --line2: #DAE4EB;
-  --copper: #A85F22; --copper-soft: rgba(168, 95, 34, .12); --copper-line: rgba(168, 95, 34, .45);
-  --ok: #1F7A52; --ok-soft: rgba(31, 122, 82, .12);
-  --bad: #B04226; --bad-soft: rgba(176, 66, 38, .10);
-  --warn: #92700F;
-  --shadow: 0 1px 2px rgba(22, 40, 59, .06), 0 4px 14px rgba(22, 40, 59, .05);
-  --lit: 36%;
+  --paper: #F6F5F2; --card: #FFFFFF; --card2: #EDEBE6;
+  --grid: rgba(120, 110, 95, .10);
+  --ink: #191817; --ink2: #56534E; --ink3: #8C887F;
+  --line: #D5D1C8; --line2: #E7E4DC;
+  --acc: #8A6B12; --acc-hi: #E2C260; --acc-mid: #C39A28; --acc-lo: #9E7A19;
+  --acc-soft: rgba(196, 154, 40, .14); --acc-line: rgba(154, 120, 25, .45);
+  --on-acc: #17130A; --acc2: #93211F;
+  --ok: #1E7346; --ok-soft: rgba(30, 115, 70, .12);
+  --bad: #BE4A2B; --bad-soft: rgba(190, 74, 43, .10);
+  --warn: #B05C10; --tr2: #4E6E86;
+  --shadow: 0 1px 2px rgba(25, 22, 17, .06), 0 6px 18px rgba(25, 22, 17, .06);
+  --lit: 33%;
 }
 :root[data-theme="dark"] {
-  --paper: #0D1B2A; --card: #14273C; --card2: #102135;
-  --grid: rgba(130, 175, 220, .07);
-  --ink: #D9E5F0; --ink2: #93A9BE; --ink3: #5E7690;
-  --line: #2A4058; --line2: #21344A;
-  --copper: #D9924E; --copper-soft: rgba(217, 146, 78, .14); --copper-line: rgba(217, 146, 78, .5);
-  --ok: #46B98C; --ok-soft: rgba(70, 185, 140, .13);
-  --bad: #E0714F; --bad-soft: rgba(224, 113, 79, .12);
-  --warn: #D7B45C;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 16px rgba(0, 0, 0, .25);
-  --lit: 64%;
+  --paper: #0B0B0D; --card: #17171A; --card2: #101013;
+  --grid: rgba(200, 190, 170, .045);
+  --ink: #EAE7E0; --ink2: #A6A29A; --ink3: #6F6B64;
+  --line: #2C2C31; --line2: #202024;
+  --acc: #E3BC55; --acc-hi: #F2D98C; --acc-mid: #D9AE3C; --acc-lo: #A9821F;
+  --acc-soft: rgba(227, 188, 85, .13); --acc-line: rgba(227, 188, 85, .45);
+  --on-acc: #15120A; --acc2: #CE4034;
+  --ok: #4CBE8C; --ok-soft: rgba(76, 190, 140, .13);
+  --bad: #E8664A; --bad-soft: rgba(232, 102, 74, .12);
+  --warn: #E39A48; --tr2: #7FA6C4;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 8px 24px rgba(0, 0, 0, .38);
+  --lit: 62%;
 }
 
 * { box-sizing: border-box; }
@@ -113,11 +139,11 @@ h1 { font-size: 1.55rem; }
 h2 { font-size: 1.25rem; }
 h3 { font-size: 1.05rem; }
 p { margin: .5em 0; }
-a { color: var(--copper); text-decoration: none; }
+a { color: var(--acc); text-decoration: none; }
 a:hover { text-decoration: underline; }
 button { font: inherit; color: inherit; }
 svg text { font-family: var(--mono); }
-:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; border-radius: 3px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 3px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -158,7 +184,7 @@ svg text { font-family: var(--mono); }
   width: 34px; height: 34px; cursor: pointer; color: var(--ink2);
   display: inline-flex; align-items: center; justify-content: center;
 }
-.iconbtn:hover { border-color: var(--copper-line); color: var(--copper); }
+.iconbtn:hover { border-color: var(--acc-line); color: var(--acc); }
 .iconbtn svg { width: 19px; height: 19px; flex: none; }
 
 /* bottom tab bar (mobile) */
@@ -176,12 +202,12 @@ svg text { font-family: var(--mono); }
   font-size: .6rem; letter-spacing: .1em; text-transform: uppercase;
 }
 .tabbar a svg { width: 21px; height: 21px; }
-.tabbar a.on { color: var(--copper); }
+.tabbar a.on { color: var(--acc); }
 .tabbar a:hover { text-decoration: none; }
 .badge-dot {
   position: absolute; margin-left: 22px; margin-top: -2px;
   min-width: 15px; height: 15px; padding: 0 3px; border-radius: 8px;
-  background: var(--copper); color: #fff;
+  background: var(--acc-grad); color: var(--on-acc);
   font-family: var(--mono); font-size: .6rem; line-height: 15px; text-align: center;
 }
 
@@ -193,8 +219,8 @@ svg text { font-family: var(--mono); }
   font-family: var(--disp); letter-spacing: .05em; font-size: .86rem; text-transform: uppercase;
 }
 .rail nav a svg { width: 19px; height: 19px; }
-.rail nav a.on { background: var(--copper-soft); color: var(--copper); }
-.rail nav a:hover { text-decoration: none; color: var(--copper); }
+.rail nav a.on { background: var(--acc-soft); color: var(--acc); }
+.rail nav a:hover { text-decoration: none; color: var(--acc); }
 .rail .railfoot { margin-top: auto; font-family: var(--mono); font-size: .64rem; color: var(--ink3); line-height: 1.8; }
 
 @media (min-width: 900px) {
@@ -216,7 +242,7 @@ svg text { font-family: var(--mono); }
   font-family: var(--disp); font-size: .68rem; letter-spacing: .18em;
   text-transform: uppercase; color: var(--ink2); margin-bottom: 4px;
 }
-.eyebrow .tick { color: var(--copper); }
+.eyebrow .tick { color: var(--acc2); }
 .sub { color: var(--ink2); font-size: .88rem; }
 .mono { font-family: var(--mono); }
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
@@ -230,10 +256,10 @@ hr.dim { border: 0; border-top: 1px dashed var(--line); margin: 14px 0; }
   transition: transform .06s ease, filter .15s ease;
 }
 .btn:active { transform: translateY(1px); }
-.btn.primary { background: var(--copper); color: #fff; }
-.btn.primary:hover { filter: brightness(1.08); text-decoration: none; }
+.btn.primary { background: var(--acc-grad); color: var(--on-acc); border-color: var(--acc-lo); font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.06); text-decoration: none; }
 .btn.ghost { background: none; border-color: var(--line); color: var(--ink2); }
-.btn.ghost:hover { border-color: var(--copper-line); color: var(--copper); text-decoration: none; }
+.btn.ghost:hover { border-color: var(--acc-line); color: var(--acc); text-decoration: none; }
 .btn.wide { width: 100%; }
 .btn.sm { padding: 7px 12px; font-size: .74rem; }
 .btnrow { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 2px; }
@@ -253,7 +279,7 @@ hr.dim { border: 0; border-top: 1px dashed var(--line); margin: 14px 0; }
 
 /* ---------- gauges ---------- */
 .gauge .arc-bg { stroke: var(--line2); }
-.gauge .arc-fg { stroke: hsl(var(--h, 28) var(--sat) var(--lit)); transition: stroke-dashoffset .6s ease; }
+.gauge .arc-fg { stroke: hsl(var(--h, 45) var(--sat) var(--lit)); transition: stroke-dashoffset .6s ease; }
 .gauge .needle { stroke: var(--ink); }
 .gauge .pivot { fill: var(--ink); }
 .gauge .gval { fill: var(--ink); font-size: 15px; font-weight: 600; }
@@ -268,15 +294,15 @@ hr.dim { border: 0; border-top: 1px dashed var(--line); margin: 14px 0; }
   text-transform: uppercase; color: var(--ink2); padding: 2px 4px;
 }
 .board th.rowh { text-align: right; white-space: nowrap; font-family: var(--mono); font-size: .66rem; letter-spacing: 0; text-transform: none; cursor: pointer; max-width: 148px; overflow: hidden; text-overflow: ellipsis; }
-.board th.rowh:hover { color: var(--copper); }
+.board th.rowh:hover { color: var(--acc); }
 .board td { padding: 0; }
 .cellbtn {
   width: 30px; height: 22px; border-radius: 4px; border: 1px solid var(--line2);
   cursor: pointer; padding: 0; display: block; position: relative;
   background: var(--card2);
 }
-.cellbtn:hover { border-color: var(--copper); }
-.cellbtn.m1 { background: hsl(var(--h) var(--cell-sat) var(--lit) / .22); border-color: transparent; }
+.cellbtn:hover { border-color: var(--acc); }
+.cellbtn.m1 { background: hsl(var(--h) var(--cell-sat) var(--lit) / .28); border-color: transparent; }
 .cellbtn.m2 { background: hsl(var(--h) var(--cell-sat) var(--lit) / .45); border-color: transparent; }
 .cellbtn.m3 { background: hsl(var(--h) var(--cell-sat) var(--lit) / .7); border-color: transparent; }
 .cellbtn.m4 { background: hsl(var(--h) var(--cell-sat) var(--lit)); border-color: transparent; }
@@ -286,6 +312,8 @@ hr.dim { border: 0; border-top: 1px dashed var(--line); margin: 14px 0; }
 }
 .boardlegend { display: flex; gap: 14px; justify-content: center; margin-top: 8px; font-family: var(--mono); font-size: .64rem; color: var(--ink2); flex-wrap: wrap; }
 .boardlegend .sw { display: inline-block; width: 12px; height: 9px; border-radius: 2px; vertical-align: baseline; margin-right: 4px; }
+.boardlegend .sw.dev { background: hsl(var(--demo-h) var(--cell-sat) var(--lit) / .3); }
+.boardlegend .sw.strong { background: hsl(var(--demo-h) var(--cell-sat) var(--lit)); }
 
 /* ---------- area / topic lists ---------- */
 .arealist { display: grid; gap: 10px; grid-template-columns: 1fr; }
@@ -308,7 +336,7 @@ hr.dim { border: 0; border-top: 1px dashed var(--line); margin: 14px 0; }
   background: none; cursor: pointer;
 }
 .topicrow:last-child { border-bottom: 0; }
-.topicrow:hover .tn { color: var(--copper); }
+.topicrow:hover .tn { color: var(--acc); }
 .topicrow .tn { font-weight: 600; font-size: .92rem; }
 .topicrow .lensdots { display: flex; gap: 3px; margin-top: 3px; }
 .lensdot { width: 26px; height: 6px; border-radius: 3px; background: var(--line2); position: relative; overflow: hidden; }
@@ -328,15 +356,15 @@ hr.dim { border: 0; border-top: 1px dashed var(--line); margin: 14px 0; }
   color: var(--ink2); padding: 9px 12px 8px; cursor: pointer; white-space: nowrap;
   display: inline-flex; align-items: center; gap: 6px;
 }
-.lenstab.on { color: var(--copper); border-bottom-color: var(--copper); }
+.lenstab.on { color: var(--acc); border-bottom-color: var(--acc); }
 .lenstab .lm { font-family: var(--mono); font-size: .62rem; padding: 1px 5px; border-radius: 8px; background: var(--card2); border: 1px solid var(--line2); }
 .lesson { padding: 4px 2px 8px; }
 .anchorrow { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-.chip.anchor { color: var(--copper); border-color: var(--copper-line); background: var(--copper-soft); font-size: .66rem; }
+.chip.anchor { color: var(--acc); border-color: var(--acc-line); background: var(--acc-soft); font-size: .66rem; }
 .lesson h4 { margin: 1em 0 .3em; color: var(--ink); font-size: .95rem; letter-spacing: .05em; text-transform: uppercase; }
 .lesson ul, .lesson ol { padding-left: 1.3em; margin: .5em 0; }
 .lesson li { margin: .25em 0; }
-.lesson .keyline { border-left: 3px solid var(--copper); padding: 2px 12px; background: var(--copper-soft); border-radius: 0 6px 6px 0; margin: 12px 0; }
+.lesson .keyline { border-left: 3px solid var(--acc); padding: 2px 12px; background: var(--acc-soft); border-radius: 0 6px 6px 0; margin: 12px 0; }
 .formula {
   font-family: var(--mono); text-align: center; margin: 14px auto; padding: 10px 14px;
   background: var(--card2); border: 1px solid var(--line2); border-radius: 6px;
@@ -354,8 +382,8 @@ hr.dim { border: 0; border-top: 1px dashed var(--line); margin: 14px 0; }
 .fig .cap { font-family: var(--mono); font-size: .7rem; color: var(--ink2); margin-top: 4px; }
 .fig .axis { stroke: var(--ink3); stroke-width: 1; }
 .fig .gridl { stroke: var(--line2); stroke-width: 1; }
-.fig .tr1 { stroke: var(--copper); fill: none; stroke-width: 2; }
-.fig .tr2 { stroke: #3E7CB1; fill: none; stroke-width: 2; }
+.fig .tr1 { stroke: var(--acc); fill: none; stroke-width: 2; }
+.fig .tr2 { stroke: var(--tr2); fill: none; stroke-width: 2; }
 .fig .tr3 { stroke: var(--ok); fill: none; stroke-width: 2; }
 .fig .lbl { fill: var(--ink2); font-size: 10px; }
 .fig .lblb { fill: var(--ink); font-size: 11px; font-weight: 600; }
@@ -372,10 +400,10 @@ hr.dim { border: 0; border-top: 1px dashed var(--line); margin: 14px 0; }
   background: none; cursor: pointer;
 }
 .routerow:last-child { border-bottom: 0; }
-.routerow:hover .tn { color: var(--copper); }
+.routerow:hover .tn { color: var(--acc); }
 .routerow .tn { font-weight: 600; font-size: .92rem; }
 .routebar { height: 6px; background: var(--line2); border-radius: 3px; overflow: hidden; margin-top: 6px; }
-.routebar i { display: block; height: 100%; background: var(--copper); border-radius: 3px; }
+.routebar i { display: block; height: 100%; background: var(--acc); border-radius: 3px; }
 .mapwrap { padding: 8px 4px; }
 .mapwrap svg { width: 100%; height: auto; display: block; }
 .mapedge { fill: none; stroke: var(--line); stroke-width: 1; opacity: .55; }
@@ -394,7 +422,7 @@ hr.dim { border: 0; border-top: 1px dashed var(--line); margin: 14px 0; }
 .kbhint { display: none; }
 @media (min-width: 900px) { .kbhint { display: inline-flex; margin-left: auto; } }
 .progressbar { height: 5px; background: var(--line2); border-radius: 3px; overflow: hidden; margin: 8px 0 14px; }
-.progressbar i { display: block; height: 100%; background: var(--copper); border-radius: 3px; transition: width .3s ease; }
+.progressbar i { display: block; height: 100%; background: var(--acc); border-radius: 3px; transition: width .3s ease; }
 .qtext { font-size: 1.02rem; margin-bottom: 14px; }
 .qtext .formula { text-align: left; }
 .opts { display: grid; gap: 8px; }
@@ -403,9 +431,9 @@ hr.dim { border: 0; border-top: 1px dashed var(--line); margin: 14px 0; }
   background: var(--card); cursor: pointer; font-size: .95rem; line-height: 1.4;
   display: flex; gap: 10px; align-items: baseline;
 }
-.opt:hover { border-color: var(--copper-line); }
+.opt:hover { border-color: var(--acc-line); }
 .opt .key { font-family: var(--mono); font-size: .72rem; color: var(--ink3); flex: none; }
-.opt.sel { border-color: var(--copper); background: var(--copper-soft); }
+.opt.sel { border-color: var(--acc); background: var(--acc-soft); }
 .opt.right { border-color: var(--ok); background: var(--ok-soft); }
 .opt.wrongpick { border-color: var(--bad); background: var(--bad-soft); }
 .opt:disabled { cursor: default; }
@@ -425,10 +453,10 @@ hr.dim { border: 0; border-top: 1px dashed var(--line); margin: 14px 0; }
   background: var(--card); color: var(--ink); cursor: pointer;
   touch-action: manipulation;
 }
-.keypad .key:active { background: var(--copper-soft); border-color: var(--copper-line); }
+.keypad .key:active { background: var(--acc-soft); border-color: var(--acc-line); }
 .keypad .key.fn { color: var(--ink2); font-size: .88rem; }
 .keypad .key.go {
-  background: var(--copper); color: #fff; border-color: transparent;
+  background: var(--acc); color: #fff; border-color: transparent;
   font-family: var(--disp); letter-spacing: .08em;
 }
 .feedback { border-radius: 8px; padding: 12px 14px; margin-top: 14px; border: 1px solid; }
@@ -442,7 +470,7 @@ hr.dim { border: 0; border-top: 1px dashed var(--line); margin: 14px 0; }
 .sessionend .bigacc { font-family: var(--mono); font-size: 2.4rem; text-align: center; margin: 6px 0; }
 .growbar { position: relative; }
 .bt.growbar i { position: absolute; top: 0; height: 100%; width: auto; }
-.bt.growbar i.pre { left: 0; background: var(--copper); opacity: .5; }
+.bt.growbar i.pre { left: 0; background: var(--acc); opacity: .5; }
 .bt.growbar i.gain { background: var(--ok); }
 .bt.growbar i.loss { background: var(--bad); }
 .eyebanner {
@@ -464,7 +492,7 @@ hr.dim { border: 0; border-top: 1px dashed var(--line); margin: 14px 0; }
 .barrow { display: flex; align-items: center; gap: 10px; margin: 7px 0; }
 .barrow .bl { width: 92px; flex: none; font-family: var(--disp); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); text-align: right; }
 .barrow .bt { flex: 1; height: 12px; background: var(--line2); border-radius: 6px; overflow: hidden; }
-.barrow .bt i { display: block; height: 100%; border-radius: 6px; background: var(--copper); }
+.barrow .bt i { display: block; height: 100%; border-radius: 6px; background: var(--acc); }
 .barrow .bv { font-family: var(--mono); font-size: .74rem; width: 56px; }
 
 /* ---------- settings ---------- */
@@ -654,7 +682,7 @@ function gauge(value, size, label, hue) {
   const fgLen = sweepLen * v / 100;
   const nx = cx + (r - 7) * Math.cos(Math.PI - Math.PI * v / 100);
   const ny = cy - (r - 7) * Math.sin(Math.PI - Math.PI * v / 100);
-  return `<svg class="gauge" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="--h:${hue != null ? hue : 28}" role="img" aria-label="${label || "mastery"} ${Math.round(v)} percent">
+  return `<svg class="gauge" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="--h:${hue != null ? hue : 45}" role="img" aria-label="${label || "mastery"} ${Math.round(v)} percent">
     <path class="arc-bg" d="${arc(r, Math.PI, 0)}" fill="none" stroke-width="${w * 0.052}" stroke-linecap="round"/>
     <path class="arc-fg" d="${arc(r, Math.PI, 0)}" fill="none" stroke-width="${w * 0.052}" stroke-linecap="round"
       stroke-dasharray="${round(sweepLen, 1)}" stroke-dashoffset="${round(sweepLen - fgLen, 1)}"/>
@@ -680,7 +708,7 @@ function genq(lens, diff, gen) { return { lens, diff, gen }; }
 /* ==== Area 1: Mathematics ==== */
 "use strict";
 FE_DATA.push({
-  id: "math", num: 1, name: "Mathematics", shortName: "Mathematics", hue: 210, q: "11–17",
+  id: "math", num: 1, name: "Mathematics", shortName: "Mathematics", hue: 214, q: "11–17",
   desc: "The language everything else is written in. Master this area and every other area gets cheaper.",
   topics: [
 
@@ -1404,7 +1432,7 @@ ${fig(`<svg viewBox="0 0 320 180">
 /* ==== Area 2: Probability and Statistics ==== */
 "use strict";
 FE_DATA.push({
-  id: "prob", num: 2, name: "Probability & Statistics", shortName: "Prob & Stats", hue: 260, q: "4–6",
+  id: "prob", num: 2, name: "Probability & Statistics", shortName: "Prob & Stats", hue: 252, q: "4–6",
   desc: "Reasoning honestly under uncertainty: describing data, modeling randomness, and computing what to expect.",
   topics: [
 
@@ -1647,7 +1675,7 @@ ${F(`E[X] = 0(0.6) + 10(0.3) + 50(0.1) = 0 + 3 + 5 = $8`)}
 /* ==== Area 3: Ethics and Professional Practice ==== */
 "use strict";
 FE_DATA.push({
-  id: "ethics", num: 3, name: "Ethics & Professional Practice", shortName: "Ethics", hue: 160, q: "4–6",
+  id: "ethics", num: 3, name: "Ethics & Professional Practice", shortName: "Ethics", hue: 108, q: "4–6",
   desc: "The obligations that come with the license: public safety first, honest practice, and knowing whose property an idea is.",
   topics: [
 
@@ -1908,7 +1936,7 @@ ${F(`8 / 4² = 8 / 16 = 0.5 mSv/hr`)}
 /* ==== Area 4: Engineering Economics ==== */
 "use strict";
 FE_DATA.push({
-  id: "econ", num: 4, name: "Engineering Economics", shortName: "Engineering Econ", hue: 90, q: "5–8",
+  id: "econ", num: 4, name: "Engineering Economics", shortName: "Engineering Econ", hue: 75, q: "5–8",
   desc: "Money has a time dimension. These tools let you compare dollars that live at different points in time.",
   topics: [
 
@@ -2182,7 +2210,7 @@ ${F(`EV = 0.04 × 250,000 = $10,000/yr`)}
 /* ==== Area 5: Properties of Electrical Materials ==== */
 "use strict";
 FE_DATA.push({
-  id: "mat", num: 5, name: "Properties of Electrical Materials", shortName: "Materials", hue: 330, q: "4–6",
+  id: "mat", num: 5, name: "Properties of Electrical Materials", shortName: "Materials", hue: 92, q: "4–6",
   desc: "Why copper conducts, why silicon computes, and why everything drifts with temperature.",
   topics: [
 
@@ -2450,7 +2478,7 @@ ${F(`ΔL = 23×10⁻⁶ × 30 × 50 = <b>34.5 μm</b>`)}
 /* ==== Area 6: Circuit Analysis (DC and AC Steady State) ==== */
 "use strict";
 FE_DATA.push({
-  id: "cir", num: 6, name: "Circuit Analysis (DC & AC)", shortName: "Circuit Analysis", hue: 28, q: "11–17",
+  id: "cir", num: 6, name: "Circuit Analysis (DC & AC)", shortName: "Circuit Analysis", hue: 174, q: "11–17",
   desc: "The heart of the exam: Kirchhoff's laws, equivalent circuits, and the phasor trick that makes AC as easy as DC.",
   topics: [
 
@@ -3035,7 +3063,7 @@ ${F(`Z = 30 + j40 − j50 = 30 − j10 ≈ 31.6∠−18.4° Ω`)}
 /* ==== Area 7: Linear Systems ==== */
 "use strict";
 FE_DATA.push({
-  id: "ls", num: 7, name: "Linear Systems", shortName: "Linear Systems", hue: 200, q: "5–8",
+  id: "ls", num: 7, name: "Linear Systems", shortName: "Linear Systems", hue: 202, q: "5–8",
   desc: "How circuits and systems respond over time and frequency — and the Laplace machinery that unifies both views.",
   topics: [
 
@@ -3360,7 +3388,7 @@ ${fig(plotXY({ w: 340, h: 190, x0: 0, x1: 4, y0: 0, y1: 1.05, xl: "ωτ", yl: "|
 /* ==== Area 8: Signal Processing ==== */
 "use strict";
 FE_DATA.push({
-  id: "sp", num: 8, name: "Signal Processing", shortName: "Signal Processing", hue: 280, q: "5–8",
+  id: "sp", num: 8, name: "Signal Processing", shortName: "Signal Processing", hue: 266, q: "5–8",
   desc: "Sampling the analog world without lying about it, and filtering signals in both the analog and digital domains.",
   topics: [
 
@@ -3622,7 +3650,7 @@ ${fig(`<svg viewBox="0 0 340 200">
 /* ==== Area 9: Electronics ==== */
 "use strict";
 FE_DATA.push({
-  id: "el", num: 9, name: "Electronics", shortName: "Electronics", hue: 12, q: "7–11",
+  id: "el", num: 9, name: "Electronics", shortName: "Electronics", hue: 320, q: "7–11",
   desc: "Devices that bend, block, switch, and amplify — from single diodes to op-amp circuits and power converters.",
   topics: [
 
@@ -4081,7 +4109,7 @@ ${F(`D = ${frac("12", "48")} = 25%`)}
 /* ==== Area 10: Power Systems ==== */
 "use strict";
 FE_DATA.push({
-  id: "pw", num: 10, name: "Power Systems", shortName: "Power Systems", hue: 45, q: "8–12",
+  id: "pw", num: 10, name: "Power Systems", shortName: "Power Systems", hue: 156, q: "8–12",
   desc: "Real, reactive, and apparent power; three-phase circuits; transformers; and the machines that generate and use it all.",
   topics: [
 
@@ -4757,7 +4785,7 @@ ${fig(plotXY({ w: 340, h: 190, x0: 0, x1: 10, y0: 0, y1: 2.2, xl: "position alon
 /* ==== Area 12: Control Systems ==== */
 "use strict";
 FE_DATA.push({
-  id: "ct", num: 12, name: "Control Systems", shortName: "Control Systems", hue: 230, q: "6–9",
+  id: "ct", num: 12, name: "Control Systems", shortName: "Control Systems", hue: 240, q: "6–9",
   desc: "Feedback: measuring what you got, comparing to what you wanted, and pushing on the difference.",
   topics: [
 
@@ -5100,7 +5128,7 @@ ${fig(plotXY({ w: 340, h: 190, x0: 0, x1: 10, y0: 0, y1: 1.7, xl: "t", yl: "y",
 /* ==== Area 13: Communications ==== */
 "use strict";
 FE_DATA.push({
-  id: "cm", num: 13, name: "Communications", shortName: "Communications", hue: 300, q: "5–8",
+  id: "cm", num: 13, name: "Communications", shortName: "Communications", hue: 285, q: "5–8",
   desc: "Moving information onto carriers, sharing channels, and the Fourier view that makes it all legible.",
   topics: [
 
@@ -5302,19 +5330,19 @@ ${F(`TDM: R<sub>line</sub> = N × R<sub>ch</sub> + framing overhead`)}
 ${fig(`<svg viewBox="0 0 340 190">
 <text class="lbl" x="15" y="20">FDM</text>
 <rect x="55" y="10" width="80" height="14" rx="3" fill="var(--copper)" opacity="0.85"/>
-<rect x="55" y="28" width="80" height="14" rx="3" fill="#3E7CB1" opacity="0.85"/>
+<rect x="55" y="28" width="80" height="14" rx="3" fill="var(--tr2)" opacity="0.85"/>
 <rect x="55" y="46" width="80" height="14" rx="3" fill="var(--ok)" opacity="0.85"/>
 <text class="lbl" x="145" y="40">freq ↑, time →</text>
 <text class="lbl" x="15" y="95">TDM</text>
 <rect x="55" y="85" width="26" height="32" rx="3" fill="var(--copper)" opacity="0.85"/>
-<rect x="83" y="85" width="26" height="32" rx="3" fill="#3E7CB1" opacity="0.85"/>
+<rect x="83" y="85" width="26" height="32" rx="3" fill="var(--tr2)" opacity="0.85"/>
 <rect x="111" y="85" width="26" height="32" rx="3" fill="var(--ok)" opacity="0.85"/>
 <rect x="139" y="85" width="26" height="32" rx="3" fill="var(--copper)" opacity="0.85"/>
-<rect x="167" y="85" width="26" height="32" rx="3" fill="#3E7CB1" opacity="0.85"/>
+<rect x="167" y="85" width="26" height="32" rx="3" fill="var(--tr2)" opacity="0.85"/>
 <text class="lbl" x="205" y="105">slots rotate</text>
 <text class="lbl" x="15" y="160">CDM</text>
 <rect x="55" y="140" width="140" height="10" rx="3" fill="var(--copper)" opacity="0.55"/>
-<rect x="55" y="150" width="140" height="10" rx="3" fill="#3E7CB1" opacity="0.55"/>
+<rect x="55" y="150" width="140" height="10" rx="3" fill="var(--tr2)" opacity="0.55"/>
 <rect x="55" y="160" width="140" height="10" rx="3" fill="var(--ok)" opacity="0.55"/>
 <text class="lbl" x="205" y="158">all overlap; codes separate</text>
 </svg>`, "Three ways to slice the same channel: by frequency, by time, by code")}
@@ -5451,7 +5479,7 @@ ${[-3, -1, 1, 3].map(i => [-3, -1, 1, 3].map(qq => `<circle cx="${260 + i * 15}"
 /* ==== Area 14: Computer Networks ==== */
 "use strict";
 FE_DATA.push({
-  id: "nw", num: 14, name: "Computer Networks", shortName: "Networks", hue: 170, q: "4–6",
+  id: "nw", num: 14, name: "Computer Networks", shortName: "Networks", hue: 140, q: "4–6",
   desc: "How packets find their way, how networks are shaped and layered, and how they're attacked and defended.",
   topics: [
 
@@ -5791,7 +5819,7 @@ ${F(`false alarms = 1 000 000 × 0.01 = 10 000/day`)}
 /* ==== Area 15: Digital Systems ==== */
 "use strict";
 FE_DATA.push({
-  id: "dg", num: 15, name: "Digital Systems", shortName: "Digital Systems", hue: 350, q: "8–12",
+  id: "dg", num: 15, name: "Digital Systems", shortName: "Digital Systems", hue: 302, q: "8–12",
   desc: "From bits and Boolean algebra up through flip-flops, state machines, and the timing realities that break them.",
   topics: [
 
@@ -6394,7 +6422,7 @@ ${fig(`<svg viewBox="0 0 340 190">
 /* ==== Area 16: Computer Systems ==== */
 "use strict";
 FE_DATA.push({
-  id: "cs", num: 16, name: "Computer Systems", shortName: "Computer Systems", hue: 220, q: "5–8",
+  id: "cs", num: 16, name: "Computer Systems", shortName: "Computer Systems", hue: 228, q: "5–8",
   desc: "What a processor actually does all day, why memory is a hierarchy of compromises, and how chips talk to the world.",
   topics: [
 
@@ -6425,7 +6453,7 @@ ${F(`t<sub>program</sub> = instructions × CPI × t<sub>clock</sub>`)}
         visual: `
 ${fig(`<svg viewBox="0 0 340 190">
 ${["F", "D", "E", "M", "W"].map((s, i) => `<rect x="${30 + i * 58}" y="20" width="50" height="26" rx="4" class="comp"/><text class="lbl" x="${55 + i * 58}" y="37" text-anchor="middle">${["fetch", "decode", "exec", "mem", "write"][i]}</text>`).join("")}
-${[0, 1, 2, 3].map(r => [0, 1, 2, 3, 4].map(c => (c >= r && c - r < 5) ? `<rect x="${30 + c * 58}" y="${60 + r * 30}" width="50" height="22" rx="3" fill="hsl(${[28, 210, 160, 300][r]} 50% 55% / .55)"/><text class="lbl" x="${55 + c * 58}" y="${75 + r * 30}" text-anchor="middle">I${r + 1}</text>` : "").join("")).join("")}
+${[0, 1, 2, 3].map(r => [0, 1, 2, 3, 4].map(c => (c >= r && c - r < 5) ? `<rect x="${30 + c * 58}" y="${60 + r * 30}" width="50" height="22" rx="3" fill="hsl(${[214, 156, 285, 320][r]} 40% 50% / .55)"/><text class="lbl" x="${55 + c * 58}" y="${75 + r * 30}" text-anchor="middle">I${r + 1}</text>` : "").join("")).join("")}
 <text class="lbl" x="30" y="185">→ time (cycles): four instructions in flight at once</text>
 </svg>`, "The pipeline: each instruction takes 5 stages, but one finishes every cycle")}
 <p>Read the diagonal: at any instant, five instructions occupy five different stages — an assembly line, not a faster worker. The catch is visible too: if I2 needs I1's result while I1 is still in 'mem', the line stalls (bubble). Deeper pipelines = higher clocks and pricier stalls: the Pentium 4 learned this publicly.</p>`,
@@ -6645,7 +6673,7 @@ ${fig(`<svg viewBox="0 0 340 190">
 /* ==== Area 17: Software Engineering ==== */
 "use strict";
 FE_DATA.push({
-  id: "se", num: 17, name: "Software Engineering", shortName: "Software Eng", hue: 130, q: "4–6",
+  id: "se", num: 17, name: "Software Engineering", shortName: "Software Eng", hue: 124, q: "4–6",
   desc: "Algorithms and their costs, the data structures that shape them, and the discipline of code that actually works.",
   topics: [
 
@@ -7275,7 +7303,9 @@ const ICONS = {
   stats: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
   gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>',
   bird: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>',
-  logo: '<svg viewBox="0 0 64 64" width="34" height="34"><rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="var(--copper)" stroke-width="3.5"/><text x="32" y="46" text-anchor="middle" font-size="38" font-weight="700" fill="var(--copper)" font-family="Bahnschrift, \'Avenir Next Condensed\', Georgia, serif">Ω</text></svg>',
+  // hand-drawn Ω — never font-rendered (condensed faces squeezed it; see MK-IV-PLAN
+  // Phase 5). Same geometry lives in head.html's favicon and gen_icons.py.
+  logo: '<svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><defs><linearGradient id="omg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--acc-hi)"/><stop offset=".52" stop-color="var(--acc-mid)"/><stop offset="1" stop-color="var(--acc-lo)"/></linearGradient></defs><rect x="2.5" y="2.5" width="59" height="59" rx="13" fill="none" stroke="var(--acc2)" stroke-width="3"/><g fill="none" stroke="url(#omg)" stroke-width="7" stroke-linecap="round"><path d="M41.5 45A16.5 16.5 0 1 0 22.5 45"/><path d="M12 48.5H25"/><path d="M39 48.5H52"/></g></svg>',
 };
 
 const NAV = [
@@ -7366,8 +7396,8 @@ function vHome() {
     </table></div>
     <div class="boardlegend">
       <span><span class="sw" style="background:var(--card2);border:1px solid var(--line2)"></span>untouched</span>
-      <span><span class="sw" style="background:hsl(28 55% var(--lit) / .3)"></span>developing</span>
-      <span><span class="sw" style="background:hsl(28 55% var(--lit))"></span>strong</span>
+      <span><span class="sw dev"></span>developing</span>
+      <span><span class="sw strong"></span>strong</span>
       <span><span class="sw" style="background:var(--ok);box-shadow:0 0 4px var(--ok)"></span>area fully bird's-eye</span>
     </div>
   </div>`;
@@ -7379,9 +7409,9 @@ function vHome() {
   });
   let sugg;
   if (!touched.length) {
-    sugg = `<div class="card" style="--h:28">
+    sugg = `<div class="card" style="--h:45">
       <div class="eyebrow"><span class="tick">///</span> First flight</div>
-      <p>Every topic here can be seen through <b>four lenses</b>: ${LENSES.map(l => `<span class="chip lens" style="color:var(--copper)">${l.icon} ${l.name}</span>`).join(" ")}</p>
+      <p>Every topic here can be seen through <b>four lenses</b>: ${LENSES.map(l => `<span class="chip lens" style="color:var(--acc)">${l.icon} ${l.name}</span>`).join(" ")}</p>
       <p class="sub">Read a topic's lenses to get oriented (caps your mastery at 35), then drill questions to prove it. When every lens of a topic holds 80+ and survives two spaced reviews, you've earned the bird's eye 🦅.</p>
       <p class="sub">Good first moves: read a Mathematics topic, or run a diagnostic on an area you already half-know to seed the board honestly.</p>
       <div class="btnrow">
@@ -7585,7 +7615,7 @@ function vStats() {
     const bw = W / 28 - 2;
     const bh = x[0] / maxN * (H - 12);
     const bx = i * (W / 28) + 1;
-    bars += `<rect x="${bx}" y="${H - bh}" width="${bw}" height="${bh}" rx="1.5" fill="var(--copper)" opacity="${x[0] ? 0.9 : 0}"/>`;
+    bars += `<rect x="${bx}" y="${H - bh}" width="${bw}" height="${bh}" rx="1.5" fill="var(--acc)" opacity="${x[0] ? 0.9 : 0}"/>`;
     if (x[0]) bars += `<rect x="${bx}" y="${H - bh}" width="${bw}" height="${Math.max(0, bh * (x[1] / x[0]))}" rx="1.5" fill="var(--ok)" opacity="0.85"/>`;
   });
   const totals = Object.values(S.log).reduce((s, x) => [s[0] + x[0], s[1] + x[1]], [0, 0]);
@@ -7643,13 +7673,13 @@ function vStats() {
   <div class="card">
     <div class="eyebrow"><span class="tick">///</span> Last 28 days</div>
     <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${bars}</svg>
-    <div class="boardlegend"><span><span class="sw" style="background:var(--copper)"></span>answered</span><span><span class="sw" style="background:var(--ok)"></span>correct</span></div>
+    <div class="boardlegend"><span><span class="sw" style="background:var(--acc)"></span>answered</span><span><span class="sw" style="background:var(--ok)"></span>correct</span></div>
   </div>
   <div class="card">
     <div class="eyebrow"><span class="tick">///</span> Altitude — 60 days</div>
     ${sawAlt ? `<svg viewBox="0 0 ${AW} ${AH}" style="width:100%;height:auto" role="img" aria-label="overall mastery over the last 60 days">
-      <polyline fill="none" stroke="var(--copper)" stroke-width="1.8" points="${altPts}"/>
-      <circle cx="${AW - 3}" cy="${altY(alt[59])}" r="2.6" fill="var(--copper)"/>
+      <polyline fill="none" stroke="var(--acc)" stroke-width="1.8" points="${altPts}"/>
+      <circle cx="${AW - 3}" cy="${altY(alt[59])}" r="2.6" fill="var(--acc)"/>
     </svg>
     <div class="sub num" style="font-size:.74rem">now ${gaugeDisp(alt[59])} · 7-day ${wkDelta >= 0 ? "+" : "−"}${Math.abs(wkDelta)}</div>` : `<p class="sub">Altitude history starts recording today — answer questions and watch the line climb.</p>`}
   </div>
@@ -7672,7 +7702,7 @@ function vSettings() {
   const inner = `<h1>Settings</h1>
   <div class="card">
     <div class="eyebrow"><span class="tick">///</span> Theme</div>
-    <div class="btnrow" style="max-width:340px">${themeBtn("auto", "Auto")}${themeBtn("light", "Quad pad")}${themeBtn("dark", "Blueprint")}</div>
+    <div class="btnrow" style="max-width:340px">${themeBtn("auto", "Auto")}${themeBtn("light", "Titanium")}${themeBtn("dark", "Onyx")}</div>
   </div>
   <div class="card">
     <div class="eyebrow"><span class="tick">///</span> Backup & transfer</div>
@@ -7717,6 +7747,16 @@ function applyTheme() {
   const t = S.settings.theme || "auto";
   if (t === "auto") document.documentElement.removeAttribute("data-theme");
   else document.documentElement.setAttribute("data-theme", t);
+  // keep the iOS status bar in step with a forced theme — the static metas in
+  // head.html are media-gated, so this one goes first in head and wins
+  let m = document.getElementById("tcolor");
+  if (!m) {
+    m = document.createElement("meta");
+    m.id = "tcolor"; m.name = "theme-color";
+    document.head.insertBefore(m, document.head.firstChild);
+  }
+  const paper = getComputedStyle(document.documentElement).getPropertyValue("--paper").trim();
+  if (paper) m.content = paper;
 }
 function doExport() {
   S.lastExport = today(); saveState();
@@ -7829,7 +7869,7 @@ function vSession() {
   <div class="qmeta">
     <span class="chip">${kindLabel} · ${SESSION.idx + 1}/${SESSION.items.length}</span>
     <span class="chip area" style="--h:${a.hue}">${t.name}</span>
-    <span class="chip lens" style="color:var(--copper)">${lens.icon} ${lens.name}</span>
+    <span class="chip lens" style="color:var(--acc)">${lens.icon} ${lens.name}</span>
     <span class="chip" title="difficulty ${it.diff} of 3">${"▮".repeat(it.diff)}${"▯".repeat(3 - it.diff)}</span>
     ${whyLabel ? `<span class="chip" style="${whyStyle}" title="why this question was chosen">${whyLabel}</span>` : ""}
     ${!b.input ? `<span class="chip kbhint"><kbd>1</kbd>–<kbd>4</kbd> pick · <kbd>↵</kbd> submit</span>` : ""}
